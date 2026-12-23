@@ -44,7 +44,8 @@ service cloud.firestore {
       // Authors read their own; admins read all.
       allow get: if isSignedIn() &&
         (resource.data.userId == request.auth.uid || isAdmin());
-      allow list: if isSignedIn();
+      allow list: if isSignedIn() &&
+        (resource.data.userId == request.auth.uid || isAdmin());
 
       allow create: if isSignedIn() &&
         request.resource.data.userId == request.auth.uid;
