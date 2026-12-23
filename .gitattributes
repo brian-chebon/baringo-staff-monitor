@@ -1,0 +1,4 @@
+# Desktop runners are Flutter-generated scaffolding, not project code
+linux/** linguist-vendored
+macos/** linguist-vendored
+windows/** linguist-vendored
